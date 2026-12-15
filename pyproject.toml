@@ -1,0 +1,28 @@
+[project]
+name = "review-agent"
+version = "0.1.0"
+description = "A bounded, human-gated code-review agent — deterministic parse/lint, one structured AI pass, human accept/reject. Reusable skeleton; PR review is instance #1."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=0.2.50",
+    "langchain-core>=0.3",
+    "pydantic>=2.7",
+    "python-dotenv>=1.0",
+]
+
+[project.optional-dependencies]
+live = ["langchain-anthropic>=0.2", "langchain-openai>=0.2"]
+
+[project.scripts]
+review-agent = "review_agent.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
